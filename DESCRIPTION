@@ -1,0 +1,49 @@
+Package: sparcmetabolomics
+Type: Package
+Title: Downstream Analysis of Targeted Quantitative Metabolomics Data
+Version: 0.1.0
+URL: https://github.com/arunkumaran07/SPARC_Metabolomics
+BugReports: https://github.com/arunkumaran07/SPARC_Metabolomics/issues
+Authors@R:
+    person("arunkumaran07", email = "arunkumaran07@users.noreply.github.com",
+           role = c("aut", "cre", "cph"))
+Description: Downstream analysis of targeted quantitative metabolomics data
+    from a Biocrates 'WebIDQ' concentration export or a generic
+    concentration table. Detection is defined from the measurement status
+    rather than from the presence of a number, and values below the limit of
+    detection or flagged as analytical failures are set missing before any
+    statistic. Pooled quality-control reproducibility, blank carry-over and
+    injection-order drift are estimated from the export and can drive
+    feature filtering. A YAML configuration declares the sample groups,
+    control group, comparisons, pairing or blocking, normalisation,
+    imputation and statistical method. Data are held in a
+    'SummarizedExperiment'. Differential accumulation is tested with 'limma'
+    moderated statistics (paired, blocked or unpaired), paired t-tests or
+    Welch t-tests on the un-imputed matrix, with presence/absence testing,
+    chemical-class block-shift tests, optional KEGG pathway
+    over-representation and optional large-language-model interpretation
+    through the Anthropic API.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends:
+    R (>= 4.2)
+Imports:
+    limma,
+    matrixStats,
+    S4Vectors,
+    stats,
+    SummarizedExperiment,
+    utils,
+    yaml
+Suggests:
+    ggplot2,
+    ggrepel,
+    httr2,
+    impute,
+    jsonlite,
+    openxlsx,
+    readxl,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1

@@ -1,0 +1,9 @@
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.md$
+^data-raw$
+^LICENSE\.md$
+^NOTICE$
+^CITATION\.cff$
+^\.zenodo\.json$

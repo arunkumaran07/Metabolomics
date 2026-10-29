@@ -1,0 +1,19 @@
+study:
+  title: Simulated targeted metabolomics study
+  description: Simulated paired design with planted effects; no real samples.
+  sample_type: simulated tissue
+input:
+  data: webidq_export.xlsx
+  format: webidq
+  sample_sheet: samples.csv
+  sample_column: sample_id
+output:
+  dir: results
+design:
+  group_column: group
+  control: Normal
+  pair_column: subject
+pathway:
+  enabled: no
+ai:
+  enabled: no

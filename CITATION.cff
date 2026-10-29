@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "sparcmetabolomics: downstream analysis of targeted quantitative metabolomics data"
+type: software
+authors:
+  - alias: arunkumaran07
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/arunkumaran07/SPARC_Metabolomics
+keywords:
+  - metabolomics
+  - mass spectrometry
+  - Biocrates
+  - differential accumulation
+  - limma
+  - R

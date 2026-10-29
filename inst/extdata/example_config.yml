@@ -1,0 +1,113 @@
+# sparcmetabolomics analysis configuration
+# Only values that differ from the defaults are needed; everything is shown
+# here for reference. Relative paths are resolved from this file's folder.
+
+study:
+  title: "My metabolomics study"
+  description: "Tumour vs adjacent non-tumour tissue, paired within patient."  # used by the AI prompt
+  sample_type: "brain tissue"
+  platform: "Biocrates MxP Quant 1000, SCIEX QTRAP 6500+"
+
+input:
+  data: webidq_export.xlsx      # WebIDQ concentration export, or a CSV/TSV/XLSX table
+  format: webidq                # webidq | generic
+  sheet: Conc                   # Excel sheet (webidq default: Conc)
+  sample_sheet: samples.csv     # one row per sample; write_sample_template() starts one
+  sample_column: sample_id      # matched against the WebIDQ "Sample description"
+  feature_annotation: ~         # optional CSV: feature, class, kegg, hmdb
+  is_log2: false
+  zero_is_missing: true
+  replicates: keep              # one ID on several injections: keep | average | first | error
+  webidq:
+    label_column: "Sample description"
+    type_column: "Sample type"
+    batch_column: "Submission name"
+    well_column: "Well position"
+    order_column: "Measurement time"
+    study_types: ["Sample"]
+    qc_types: ["QC Level 2"]
+    blank_types: ["Blank", "Zero Sample"]
+    status_valid: ["Valid", "> ULOQ"]
+    status_semi: ["< LLOQ"]
+    status_nondetect: ["< LOD", "< threshold"]
+    status_failed: ["No intercept", "ISTD out of range"]
+    count_semi_as_detected: true   # "< LLOQ" counts as detected
+    blank_nondetect_values: true   # below-LOD numbers are extrapolations: set to NA
+    include_indicators: true       # test calculated indicators as a separate family
+    batch_rename: {}               # e.g. {"SubmissionName_Plate2": "Batch2"}
+  generic:                         # format: generic only
+    samples_in: columns            # columns: one row per metabolite | rows: one row per sample
+    id_column: ~                   # first column when empty
+    class_column: ~
+    batch_column: ~                # sample-sheet column
+    qc_column: ~                   # sample-sheet column marking pooled QCs (TRUE/yes)
+    blank_column: ~                # sample-sheet column marking blanks
+
+output:
+  dir: results
+
+design:
+  group_column: group
+  control: Normal                # reference group
+  comparisons: all_vs_control    # all_vs_control | pairwise | list, e.g.
+  #   - "Tumour vs Normal"        (A vs B: positive log2FC = higher in A)
+  pair_column: subject           # paired within subject; leave empty for unpaired
+  block: ~                       # unpaired repeated measures (duplicateCorrelation)
+  covariates: []                 # e.g. [sex, age]  (limma only)
+  adjust_batch: true             # batch as covariate in unpaired limma models
+  incomplete_annotation: drop    # drop | error
+  min_group_size: 2
+
+quality:
+  qc_min_injections: 3           # per batch, for a pooled-QC CV
+  drift_rho_flag: 0.4            # |Spearman rho| with injection order reported as drift
+  replicate_min_shared: 30
+
+preprocessing:
+  filter:
+    detection_fraction: 0.5      # detected in at least this fraction of ONE group
+    qc_cv: true
+    max_qc_cv: 30                # percent
+    blank: true
+    min_blank_ratio: 3           # study-sample median / blank median
+  normalization: none            # none | median | quantile | pqn
+  imputation:
+    method: halfmin              # halfmin | lod | knn | none
+    knn_k: 10
+    use_for_de: false            # keep false: tests run on un-imputed data
+  scaling: pareto                # PCA only: pareto | auto | none
+
+statistics:
+  method: limma                  # limma | paired_t | welch
+  limma_trend: true
+  limma_robust: true
+  p_adjust: BH
+  adj_p_cutoff: 0.05
+  log2fc_cutoff: 1               # two-fold
+  min_valid_per_group: 2         # unpaired
+  min_pairs: 3                   # paired
+  batch_aligned_sensitivity: true
+
+detection:
+  enabled: true
+  test: auto                     # auto (McNemar if paired, else Fisher) | fisher | mcnemar
+
+classes:
+  enabled: true
+  min_size: 5
+  # superclasses: {Glycerolipids: [Triacylglycerols, Diacylglycerols]}  # replaces the default map
+
+pathway:
+  enabled: true                  # needs network access to KEGG (and MetaboAnalyst for mapping)
+  id_mapping: metaboanalyst      # metaboanalyst | none (use the kegg column only)
+  organism: hsa
+  min_set_size: 3
+  min_hits: 3
+  cache_dir: ~                   # defaults to the output folder
+
+ai:
+  enabled: auto                  # auto (only if a key is set) | true | false
+  key_env: ANTHROPIC_API_KEY
+  model: claude-opus-5-5
+  max_tokens: 16000
+  web_search: false

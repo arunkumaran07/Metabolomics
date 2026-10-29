@@ -1,0 +1,26 @@
+study:
+  title: Simulated targeted metabolomics study
+  description: Simulated paired design with planted effects; no real samples.
+  sample_type: simulated tissue
+input:
+  data: concentrations.csv
+  format: generic
+  sample_sheet: samples.csv
+  sample_column: sample_id
+  generic:
+    samples_in: columns
+    id_column: feature
+    class_column: class
+    batch_column: batch
+    qc_column: is_qc
+    blank_column: is_blank
+output:
+  dir: results
+design:
+  group_column: group
+  control: Normal
+  pair_column: subject
+pathway:
+  enabled: no
+ai:
+  enabled: no

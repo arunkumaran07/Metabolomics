@@ -1,0 +1,14 @@
+sparcmetabolomics
+Copyright 2026 arunkumaran07 (https://github.com/arunkumaran07)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+The example datasets in inst/extdata are simulated and contain no real samples.
+Metabolite names and chemical classes follow the naming style of Biocrates kits;
+Biocrates and WebIDQ are names of biocrates life sciences gmbh, which is not
+affiliated with this package.
+
+The optional pathway step downloads data at run time from the KEGG REST service
+(https://www.kegg.jp) and the MetaboAnalyst compound-mapping service
+(https://www.metaboanalyst.ca). No data from either is distributed here; their own
+terms of use apply.
