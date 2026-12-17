@@ -1,6 +1,6 @@
 # sparcmetabolomics
 
-[![R-CMD-check](https://github.com/arunkumaran07/SPARC_Metabolomics/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/arunkumaran07/SPARC_Metabolomics/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/arunkumaran07/Metabolomics/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/arunkumaran07/Metabolomics/actions/workflows/R-CMD-check.yaml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE.md)
 
 Downstream analysis of targeted quantitative metabolomics in R.
@@ -10,7 +10,7 @@ quality-filtered differential-accumulation tables, presence/absence tests,
 chemical-class shifts, KEGG pathway over-representation, plots and, optionally,
 an AI-written interpretation.
 
-Companion to [sparcproteomics](https://github.com/arunkumaran07/SPARC_proteomics),
+Companion to [sparcproteomics](https://github.com/arunkumaran07/proteomics),
 with the same configuration style and design rules.
 
 > Status: early development (0.1.0). See [NEWS.md](NEWS.md) for changes.
@@ -40,7 +40,7 @@ with the same configuration style and design rules.
 
 ```r
 install.packages("remotes")
-remotes::install_github("arunkumaran07/SPARC_Metabolomics")
+remotes::install_github("arunkumaran07/Metabolomics")
 # needed for WebIDQ .xlsx input and plots; optional extras
 install.packages(c("readxl", "openxlsx", "ggplot2", "ggrepel", "httr2"))
 BiocManager::install("impute")   # only for kNN imputation

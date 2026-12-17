@@ -1,6 +1,6 @@
 # sparcmetabolomics 0.1.0
 
-* First version, generalised from the SPARC targeted tissue metabolomics pipeline.
+* First version.
 * Input: Biocrates WebIDQ concentration exports (value/status pairs, class row,
   LOD/OP header rows, calculated indicators) and generic concentration tables.
 * Merged export classes (lyso species, hexosylceramides, sphingoid base phosphates)

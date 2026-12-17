@@ -6,7 +6,7 @@ authors:
   - alias: arunkumaran07
 version: 0.1.0
 license: Apache-2.0
-repository-code: https://github.com/arunkumaran07/SPARC_Metabolomics
+repository-code: https://github.com/arunkumaran07/Metabolomics
 keywords:
   - metabolomics
   - mass spectrometry
