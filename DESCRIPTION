@@ -1,7 +1,7 @@
-Package: sparcmetabolomics
+Package: metabolomicsflow
 Type: Package
 Title: Downstream Analysis of Targeted Quantitative Metabolomics Data
-Version: 0.1.0
+Version: 0.2.0
 URL: https://github.com/arunkumaran07/Metabolomics
 BugReports: https://github.com/arunkumaran07/Metabolomics/issues
 Authors@R:

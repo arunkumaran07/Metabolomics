@@ -4,7 +4,7 @@
 \alias{example_data}
 \title{Example datasets shipped with the package}
 \usage{
-example_data(name = c("webidq", "generic"), dir = "sparc_example")
+example_data(name = c("webidq", "generic"), dir = "example_project")
 }
 \arguments{
 \item{name}{\code{"webidq"} or \code{"generic"}.}
