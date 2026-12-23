@@ -1,4 +1,4 @@
-# sparcmetabolomics
+# metabolomicsflow
 
 [![R-CMD-check](https://github.com/arunkumaran07/Metabolomics/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/arunkumaran07/Metabolomics/actions/workflows/R-CMD-check.yaml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE.md)
@@ -10,10 +10,10 @@ quality-filtered differential-accumulation tables, presence/absence tests,
 chemical-class shifts, KEGG pathway over-representation, plots and, optionally,
 an AI-written interpretation.
 
-Companion to [sparcproteomics](https://github.com/arunkumaran07/proteomics),
+Companion to [proteomicsflow](https://github.com/arunkumaran07/proteomics),
 with the same configuration style and design rules.
 
-> Status: early development (0.1.0). See [NEWS.md](NEWS.md) for changes.
+> Status: early development (0.2.0). See [NEWS.md](NEWS.md) for changes.
 
 ## What you can choose
 
@@ -49,16 +49,16 @@ BiocManager::install("impute")   # only for kNN imputation
 ## Quick start
 
 ```r
-library(sparcmetabolomics)
+library(metabolomicsflow)
 
-# 1. try the bundled example (copied to ./sparc_example, results in ./sparc_example/results)
-cfg <- example_data("webidq", "sparc_example")
+# 1. try the bundled example (copied to ./example_project, results in ./example_project/results)
+cfg <- example_data("webidq", "example_project")
 res <- run_pipeline(cfg)
 res$de$summary
 
 # 2. your own WebIDQ export: list its samples, fill in group (and subject)
 write_sample_template("my_export.xlsx", "samples.csv")
-file.copy(system.file("extdata", "example_config.yml", package = "sparcmetabolomics"),
+file.copy(system.file("extdata", "example_config.yml", package = "metabolomicsflow"),
           "my_study.yml")
 # edit my_study.yml (input, design), then
 run_pipeline("my_study.yml")

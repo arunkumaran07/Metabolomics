@@ -1,4 +1,11 @@
-# sparcmetabolomics 0.1.0
+# metabolomicsflow 0.2.0
+
+* The package has a new name, `metabolomicsflow`. Functions, options and results are unchanged.
+  Install it again with `remotes::install_github("arunkumaran07/Metabolomics")` and change
+  `library()` calls to `library(metabolomicsflow)`.
+* `example_data()` now writes to `example_project` by default.
+
+# metabolomicsflow 0.1.0
 
 * First version.
 * Input: Biocrates WebIDQ concentration exports (value/status pairs, class row,

@@ -41,7 +41,7 @@ run_pipeline <- function(config, verbose = TRUE) {
   fn <- function(x) gsub("[^A-Za-z0-9._-]+", "_", x)
   wcsv <- function(x, name) if (!is.null(x) && NROW(x))
     utils::write.csv(x, file.path(out, fn(name)), row.names = FALSE)
-  log_msg("sparcmetabolomics ", utils::packageVersion("sparcmetabolomics"), " | ",
+  log_msg("metabolomicsflow ", utils::packageVersion("metabolomicsflow"), " | ",
           cfg$study$title)
 
   se0 <- build_dataset(cfg)

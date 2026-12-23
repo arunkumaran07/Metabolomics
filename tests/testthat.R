@@ -1,4 +1,4 @@
 library(testthat)
-library(sparcmetabolomics)
+library(metabolomicsflow)
 
-test_check("sparcmetabolomics")
+test_check("metabolomicsflow")
